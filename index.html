@@ -11,7 +11,7 @@ h1{text-align:center;margin-bottom:12px;}
 .digital-countdown{display:flex;gap:12px;margin:20px 0;}
 .time-box{
   background:#222;
-  color:#a0a0a0;
+  color:#a0a0a0; /* رنگ طوسی */
   font-weight:bold;
   font-size:2rem;
   padding:16px 24px;
@@ -125,21 +125,32 @@ function updateCountdown(){
 setInterval(updateCountdown,1000);
 updateCountdown();
 
-// کنترل اسلایدها با دکمه‌ها فقط
+// کنترل اسلایدها با افکت لغزشی
 let currentSlide = 0;
 const slidesWrapper = document.getElementById('slidesWrapper');
 const slides = document.querySelectorAll('.slide');
 function showSlide(index){
-  if(index<0) index = 0;
-  if(index>=slides.length) index = slides.length-1;
   currentSlide = index;
   slidesWrapper.style.transform = `translateX(-${index*100}%)`;
 }
-function nextSlide(){ showSlide(currentSlide+1); }
-function prevSlide(){ showSlide(currentSlide-1); }
+function nextSlide(){
+  currentSlide = (currentSlide+1)%slides.length;
+  showSlide(currentSlide);
+}
+function prevSlide(){
+  currentSlide = (currentSlide-1+slides.length)%slides.length;
+  showSlide(currentSlide);
+}
 
-// نمایش اسلاید اول ابتدا
-showSlide(0);
+// سوایپ موبایل
+let startX = 0;
+let endX = 0;
+slidesWrapper.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+slidesWrapper.addEventListener('touchmove', e => { endX = e.touches[0].clientX; });
+slidesWrapper.addEventListener('touchend', e => {
+  if(startX - endX > 50) nextSlide();
+  if(endX - startX > 50) prevSlide();
+});
 </script>
 
 </body>
