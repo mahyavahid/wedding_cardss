@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دعوت‌نامه عروسی</title>
+<title>دعوت‌نامه عروسی دو اسلایدی</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;display:flex;flex-direction:column;align-items:center;padding:16px;}
@@ -11,7 +11,7 @@ h1{text-align:center;margin-bottom:12px;}
 .digital-countdown{display:flex;gap:12px;margin:20px 0;}
 .time-box{
   background:#222;
-  color:#a0a0a0; /* رنگ طوسی */
+  color:#a0a0a0;
   font-weight:bold;
   font-size:2rem;
   padding:16px 24px;
@@ -125,22 +125,21 @@ function updateCountdown(){
 setInterval(updateCountdown,1000);
 updateCountdown();
 
-// کنترل اسلایدها با افکت لغزشی فقط با دکمه‌ها
+// کنترل اسلایدها با دکمه‌ها فقط
 let currentSlide = 0;
 const slidesWrapper = document.getElementById('slidesWrapper');
 const slides = document.querySelectorAll('.slide');
 function showSlide(index){
+  if(index<0) index = 0;
+  if(index>=slides.length) index = slides.length-1;
   currentSlide = index;
   slidesWrapper.style.transform = `translateX(-${index*100}%)`;
 }
-function nextSlide(){
-  currentSlide = (currentSlide+1)%slides.length;
-  showSlide(currentSlide);
-}
-function prevSlide(){
-  currentSlide = (currentSlide-1+slides.length)%slides.length;
-  showSlide(currentSlide);
-}
+function nextSlide(){ showSlide(currentSlide+1); }
+function prevSlide(){ showSlide(currentSlide-1); }
+
+// نمایش اسلاید اول ابتدا
+showSlide(0);
 </script>
 
 </body>
